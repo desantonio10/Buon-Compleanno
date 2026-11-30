@@ -8,52 +8,57 @@
     :root {
       --primary-color: #d63384;
       --secondary-color: #6f42c1;
-      --bg-color: #f8f9fa;
+      --bg-color: #f3f0f7;
       --card-bg: #ffffff;
       --text-color: #212529;
     }
 
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-color);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #fce4ec 0%, #e8eaf6 100%);
       color: var(--text-color);
       margin: 0;
-      padding: 20px;
+      padding: 15px;
+      min-height: 100vh;
       display: flex;
+      align-items: center;
       justify-content: center;
     }
 
     .container {
-      max-width: 600px;
+      max-width: 500px;
       width: 100%;
       background: var(--card-bg);
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
     }
 
     h1 {
       color: var(--primary-color);
       text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 5px;
+      font-size: 1.6rem;
+      margin: 0 0 4px 0;
     }
 
     .subtitle {
       text-align: center;
       color: #6c757d;
-      font-size: 0.95rem;
-      margin-bottom: 25px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
     }
 
     .step-card {
       display: none;
       background: #fff0f6;
-      border: 2px solid #fcc2d7;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-      animation: fadeIn 0.5s ease-in-out;
+      border: 1.5px solid #fcc2d7;
+      border-radius: 14px;
+      padding: 18px;
+      animation: fadeIn 0.4s ease-in-out;
     }
 
     .step-card.active {
@@ -61,36 +66,37 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .clue-title {
-      font-weight: bold;
+      font-weight: 700;
       color: var(--secondary-color);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       margin-bottom: 10px;
     }
 
     .clue-text {
-      font-size: 1.05rem;
+      font-size: 1rem;
       line-height: 1.5;
-      margin-bottom: 15px;
+      margin: 0 0 15px 0;
     }
 
     .music-box {
-      background: #eebefa;
+      background: #f3e8ff;
       border-left: 4px solid var(--secondary-color);
       padding: 12px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      margin: 15px 0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin: 12px 0;
+      line-height: 1.4;
     }
 
     .music-box a {
       color: var(--secondary-color);
-      font-weight: bold;
-      text-decoration: none;
+      font-weight: 600;
+      text-decoration: underline;
     }
 
     .input-group {
@@ -100,12 +106,19 @@
       margin-top: 15px;
     }
 
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #495057;
+    }
+
     input[type="text"] {
-      padding: 12px;
-      border: 2px solid #ced4da;
-      border-radius: 8px;
+      padding: 12px 14px;
+      border: 1.5px solid #ced4da;
+      border-radius: 10px;
       font-size: 1rem;
       outline: none;
+      transition: border-color 0.2s;
     }
 
     input[type="text"]:focus {
@@ -117,15 +130,16 @@
       color: white;
       border: none;
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1rem;
-      font-weight: bold;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: opacity 0.2s;
+      width: 100%;
     }
 
-    button:hover {
-      background-color: #c22575;
+    button:active {
+      opacity: 0.85;
     }
 
     .btn-arrive {
@@ -133,14 +147,10 @@
       margin-top: 10px;
     }
 
-    .btn-arrive:hover {
-      background-color: #59359a;
-    }
-
     .feedback-msg {
-      font-size: 0.95rem;
-      font-weight: bold;
-      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 4px;
       display: none;
     }
 
@@ -151,10 +161,21 @@
     .success-box {
       display: none;
       background: #e6fcf5;
-      border: 2px solid #63e6be;
-      border-radius: 10px;
-      padding: 15px;
+      border: 1.5px solid #63e6be;
+      border-radius: 12px;
+      padding: 14px;
       margin-top: 15px;
+    }
+
+    .success-box h3 {
+      margin: 0 0 8px 0;
+      color: #0ca678;
+      font-size: 1.1rem;
+    }
+
+    .success-box p {
+      font-size: 0.9rem;
+      margin: 6px 0;
     }
 
     .final-card {
@@ -211,7 +232,7 @@
       <div class="success-box" id="success-2">
         <h3>Esatto! 🎯</h3>
         <div class="music-box">
-          🎵 <strong>Colonna Sonora:</strong> Ascolta <a href="https://open.spotify.com/search/Line%20Without%20a%20Hook" target="_blank">Line Without a Hook</a> oppure <a href="https://open.spotify.com/search/Tainted%20Love%20Marilyn%20Manson" target="_blank">Tainted Love</a> lungo la strada.
+          🎵 <strong>Colonna Sonora:</strong> Ascolta <a href="https://open.spotify.com/search/Sway%20Michael%20Buble" target="_blank">Sway - Michael Bublé</a> oppure <a href="https://open.spotify.com/search/Tainted%20Love%20Marilyn%20Manson" target="_blank">Tainted Love</a> lungo la strada.
         </div>
         <p><em>Cammina verso la tappa e premi il pulsante solo quando sei giunta sul posto!</em></p>
         <button class="btn-arrive" onclick="revealNextStep(3)">📍 Sono arrivata a destinazione!</button>
@@ -259,7 +280,7 @@
       <div class="success-box" id="success-4">
         <h3>Esatto! 🎯</h3>
         <div class="music-box">
-          🎵 <strong>Colonna Sonora Finale:</strong> Metti in riproduzione <a href="https://open.spotify.com/search/505%20Arctic%20Monkeys" target="_blank">505</a> e preparati a mettere <a href="https://open.spotify.com/search/Sway%20Michael%20Buble" target="_blank">Sway - Michael Bublé</a> per l'arrivo!
+          🎵 <strong>Colonna Sonora Finale:</strong> Metti in riproduzione <a href="https://open.spotify.com/search/505%20Arctic%20Monkeys" target="_blank">505</a> e preparati a mettere <a href="https://open.spotify.com/search/Line%20Without%20a%20Hook" target="_blank">Line Without a Hook - Ricky Montgomery</a> per l'arrivo!
         </div>
         <p><em>Raggiungi la piazza e premi il pulsante per completare la caccia al tesoro!</em></p>
         <button class="btn-arrive" onclick="revealNextStep('final')">📍 Sono arrivata!</button>
@@ -287,15 +308,14 @@
 
       if (isCorrect) {
         errorMsg.style.display = 'none';
-        inputGroup.style.display = 'none'; // Nasconde l'input e il bottone di verifica
-        successBox.style.display = 'block'; // Mostra la musica e il pulsante di arrivo
+        inputGroup.style.display = 'none';
+        successBox.style.display = 'block';
       } else {
         errorMsg.style.display = 'block';
       }
     }
 
     function revealNextStep(nextStepId) {
-      // Determina la scheda corrente (trova quella attiva)
       const activeCard = document.querySelector('.step-card.active');
       const nextCard = document.getElementById(`step-${nextStepId}`);
 
