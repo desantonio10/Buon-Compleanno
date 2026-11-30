@@ -3,55 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caccia al Tesoro di Sara ❤️</title>
+  <title>Caccia al Tesoro di Compleanno per Sara ❤️</title>
   <style>
     :root {
-      --bg-color: #fdf6f0;
+      --primary-color: #d63384;
+      --secondary-color: #6f42c1;
+      --bg-color: #f8f9fa;
       --card-bg: #ffffff;
-      --primary: #e63946;
-      --accent: #457b9d;
-      --text: #1d3557;
+      --text-color: #212529;
     }
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: var(--bg-color);
-      color: var(--text);
+      color: var(--text-color);
       margin: 0;
       padding: 20px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
+      justify-content: center;
     }
 
     .container {
-      max-width: 500px;
+      max-width: 600px;
       width: 100%;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 25px;
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     }
 
     h1 {
-      color: var(--primary);
+      color: var(--primary-color);
+      text-align: center;
+      font-size: 1.8rem;
       margin-bottom: 5px;
     }
 
+    .subtitle {
+      text-align: center;
+      color: #6c757d;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
     .step-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 25px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
       display: none;
+      background: #fff0f6;
+      border: 2px solid #fcc2d7;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.5s ease-in-out;
     }
 
     .step-card.active {
       display: block;
-      animation: fadeIn 0.5s ease-in-out;
     }
 
     @keyframes fadeIn {
@@ -60,29 +66,29 @@
     }
 
     .clue-title {
-      font-size: 1.2rem;
       font-weight: bold;
-      color: var(--accent);
-      margin-bottom: 12px;
+      color: var(--secondary-color);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
     }
 
     .clue-text {
-      font-size: 1rem;
+      font-size: 1.05rem;
       line-height: 1.5;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
     }
 
     .music-box {
-      background-color: #f1faee;
-      border-left: 4px solid var(--accent);
-      padding: 12px 15px;
+      background: #eebefa;
+      border-left: 4px solid var(--secondary-color);
+      padding: 12px;
       border-radius: 6px;
-      margin-bottom: 20px;
       font-size: 0.95rem;
+      margin: 15px 0;
     }
 
     .music-box a {
-      color: var(--primary);
+      color: var(--secondary-color);
       font-weight: bold;
       text-decoration: none;
     }
@@ -91,23 +97,23 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-top: 15px;
     }
 
     input[type="text"] {
       padding: 12px;
-      border: 2px solid #dddddd;
+      border: 2px solid #ced4da;
       border-radius: 8px;
       font-size: 1rem;
       outline: none;
-      transition: border-color 0.3s;
     }
 
     input[type="text"]:focus {
-      border-color: var(--accent);
+      border-color: var(--primary-color);
     }
 
     button {
-      background-color: var(--primary);
+      background-color: var(--primary-color);
       color: white;
       border: none;
       padding: 12px;
@@ -115,28 +121,54 @@
       font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: background 0.2s;
     }
 
     button:hover {
-      background-color: #c1121f;
+      background-color: #c22575;
+    }
+
+    .btn-arrive {
+      background-color: var(--secondary-color);
+      margin-top: 10px;
+    }
+
+    .btn-arrive:hover {
+      background-color: #59359a;
+    }
+
+    .feedback-msg {
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin-top: 8px;
+      display: none;
     }
 
     .error-msg {
-      color: #d90429;
-      font-size: 0.9rem;
-      margin-top: 8px;
+      color: #e03131;
+    }
+
+    .success-box {
       display: none;
+      background: #e6fcf5;
+      border: 2px solid #63e6be;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .final-card {
+      text-align: center;
+      background: #fff0f6;
+      border: 2px solid var(--primary-color);
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <header>
-      <h1>Caccia al Tesoro ❤️</h1>
-      <p>Un percorso tra i nostri ricordi a Udine</p>
-    </header>
+    <h1>Buon Compleanno Sara! 🎉</h1>
+    <div class="subtitle">La tua caccia al tesoro per le vie di Udine</div>
 
     <!-- TAPPA 1: Uccellis -> Casa -->
     <div class="step-card active" id="step-1">
@@ -144,14 +176,21 @@
       <p class="clue-text">
         Non è la scuola di filosofia, ma qui si studia una materia complessa: la mia ansia gestionale. Per sbloccare questa tappa devi decifrare le mie coordinate di massima tensione. Pensa al punto di Udine in cui il mio battito cardiaco raddoppia per colpa delle figure di spicco della tua vita. Dove si trova questo 'quartier generale'?
       </p>
-      <div class="music-box">
-        🎵 <strong>Colonna Sonora:</strong> Metti le cuffie e premi play su <a href="https://open.spotify.com/search/Supermassive%20Black%20Hole" target="_blank">Supermassive Black Hole - Muse</a> o <a href="https://open.spotify.com/search/Why%27d%20You%20Only%20Call%20Me%20When%20You%27re%20High" target="_blank">Why'd You Only Call Me...</a> durante il cammino!
-      </div>
-      <div class="input-group">
+      
+      <div class="input-group" id="input-group-1">
         <label for="ans-1">(Nome della via)</label>
         <input type="text" id="ans-1" placeholder="Scrivi la risposta...">
-        <button onclick="checkAnswer(1, 'gemona')">Sblocca Prossima Tappa</button>
-        <div class="error-msg" id="err-1">Risposta non corretta, riprova!</div>
+        <button onclick="checkAnswer(1, ['gemona', 'via gemona'])">Sblocca Prossima Tappa</button>
+        <div class="feedback-msg error-msg" id="err-1">Risposta non corretta, riprova!</div>
+      </div>
+
+      <div class="success-box" id="success-1">
+        <h3>Esatto! 🎯</h3>
+        <div class="music-box">
+          🎵 <strong>Colonna Sonora:</strong> Metti le cuffie e premi play su <a href="https://open.spotify.com/search/Supermassive%20Black%20Hole" target="_blank">Supermassive Black Hole - Muse</a> o <a href="https://open.spotify.com/search/Why%27d%20You%20Only%20Call%20Me%20When%20You%27re%20High" target="_blank">Why'd You Only Call Me...</a> durante il cammino!
+        </div>
+        <p><em>Mentre cammini verso la destinazione ascolta la musica. Quando sarai arrivata sul posto, premi il tasto sotto!</em></p>
+        <button class="btn-arrive" onclick="revealNextStep(2)">📍 Sono arrivata a destinazione!</button>
       </div>
     </div>
 
@@ -161,14 +200,21 @@
       <p class="clue-text">
         Trova il passaggio segreto di Udine nato dall'incrocio tra due elementi: l'odore della carta stampata di mille storie e il luogo d'origine di un certo morbido abitante con le orecchie rosa che ora vive a casa tua. Qual è il nome di questo varco?
       </p>
-      <div class="music-box">
-        🎵 <strong>Colonna Sonora:</strong> Ascolta <a href="https://open.spotify.com/search/Line%20Without%20a%20Hook" target="_blank">Line Without a Hook</a> oppure <a href="https://open.spotify.com/search/Tainted%20Love%20Marilyn%20Manson" target="_blank">Tainted Love</a> lungo la strada.
-      </div>
-      <div class="input-group">
+
+      <div class="input-group" id="input-group-2">
         <label for="ans-2">dove devi andare?</label>
         <input type="text" id="ans-2" placeholder="Scrivi la risposta...">
-        <button onclick="checkAnswer(2, 'bardelli')">Sblocca Prossima Tappa</button>
-        <div class="error-msg" id="err-2">Risposta non corretta, riprova!</div>
+        <button onclick="checkAnswer(2, ['bardelli', 'galleria bardelli'])">Sblocca Prossima Tappa</button>
+        <div class="feedback-msg error-msg" id="err-2">Risposta non corretta, riprova!</div>
+      </div>
+
+      <div class="success-box" id="success-2">
+        <h3>Esatto! 🎯</h3>
+        <div class="music-box">
+          🎵 <strong>Colonna Sonora:</strong> Ascolta <a href="https://open.spotify.com/search/Line%20Without%20a%20Hook" target="_blank">Line Without a Hook</a> oppure <a href="https://open.spotify.com/search/Tainted%20Love%20Marilyn%20Manson" target="_blank">Tainted Love</a> lungo la strada.
+        </div>
+        <p><em>Cammina verso la tappa e premi il pulsante solo quando sei giunta sul posto!</em></p>
+        <button class="btn-arrive" onclick="revealNextStep(3)">📍 Sono arrivata a destinazione!</button>
       </div>
     </div>
 
@@ -176,16 +222,23 @@
     <div class="step-card" id="step-3">
       <div class="clue-title">Tappa 3: Un Ricordo Indimenticabile</div>
       <p class="clue-text">
-        il primo incontro con un mio illustro compare, un regalo spezzato e aggiustato e ultimo ma non per importanza, il primo bacio sulla mia guancia.
+        Il primo incontro con un mio illustre compare, un regalo spezzato e aggiustato e ultimo ma non per importanza, il primo bacio sulla mia guancia.
       </p>
-      <div class="music-box">
-        🎵 <strong>Colonna Sonora:</strong> Vai con <a href="https://open.spotify.com/search/Southbound%20Artemas" target="_blank">Southbound - Artemas</a> o <a href="https://open.spotify.com/search/Mount%20Everest%20Labrinth" target="_blank">Mount Everest - Labrinth</a>!
-      </div>
-      <div class="input-group">
+
+      <div class="input-group" id="input-group-3">
         <label for="ans-3">Dove devi recarti?</label>
         <input type="text" id="ans-3" placeholder="Scrivi la risposta...">
-        <button onclick="checkAnswer(3, '26 luglio')">Sblocca Prossima Tappa</button>
-        <div class="error-msg" id="err-3">Risposta non corretta, riprova!</div>
+        <button onclick="checkAnswer(3, ['26 luglio', 'piazzale 26 luglio', 'xxvi luglio', 'piazzale xxvi luglio'])">Sblocca Prossima Tappa</button>
+        <div class="feedback-msg error-msg" id="err-3">Risposta non corretta, riprova!</div>
+      </div>
+
+      <div class="success-box" id="success-3">
+        <h3>Esatto! 🎯</h3>
+        <div class="music-box">
+          🎵 <strong>Colonna Sonora:</strong> Vai con <a href="https://open.spotify.com/search/Southbound%20Artemas" target="_blank">Southbound - Artemas</a> o <a href="https://open.spotify.com/search/Mount%20Everest%20Labrinth" target="_blank">Mount Everest - Labrinth</a>!
+        </div>
+        <p><em>Raggiungi la piazza e premi il pulsante appena ti trovi lì!</em></p>
+        <button class="btn-arrive" onclick="revealNextStep(4)">📍 Sono arrivata a destinazione!</button>
       </div>
     </div>
 
@@ -195,19 +248,26 @@
       <p class="clue-text">
         Enigma finale: cerca la piazza del centro dove la napoletanità di una pizza si intreccia con il tuo primissimo gesto di cavalleria al bancone (da parte di tutti e 2). Come si chiama questa piazza?
       </p>
-      <div class="music-box">
-        🎵 <strong>Colonna Sonora Finale:</strong> Metti in riproduzione <a href="https://open.spotify.com/search/505%20Arctic%20Monkeys" target="_blank">505</a> e preparati a mettere <a href="https://open.spotify.com/search/Sway%20Michael%20Buble" target="_blank">Sway - Michael Bublé</a> per l'arrivo!
-      </div>
-      <div class="input-group">
+
+      <div class="input-group" id="input-group-4">
         <label for="ans-4">Dove devi arrivare?</label>
         <input type="text" id="ans-4" placeholder="Scrivi la risposta...">
-        <button onclick="checkAnswer(4, 'matteotti')">Raggiungimi!</button>
-        <div class="error-msg" id="err-4">Risposta non corretta, riprova!</div>
+        <button onclick="checkAnswer(4, ['matteotti', 'piazza matteotti', 'san giacomo', 'piazza san giacomo'])">Raggiungimi!</button>
+        <div class="feedback-msg error-msg" id="err-4">Risposta non corretta, riprova!</div>
+      </div>
+
+      <div class="success-box" id="success-4">
+        <h3>Esatto! 🎯</h3>
+        <div class="music-box">
+          🎵 <strong>Colonna Sonora Finale:</strong> Metti in riproduzione <a href="https://open.spotify.com/search/505%20Arctic%20Monkeys" target="_blank">505</a> e preparati a mettere <a href="https://open.spotify.com/search/Sway%20Michael%20Buble" target="_blank">Sway - Michael Bublé</a> per l'arrivo!
+        </div>
+        <p><em>Raggiungi la piazza e premi il pulsante per completare la caccia al tesoro!</em></p>
+        <button class="btn-arrive" onclick="revealNextStep('final')">📍 Sono arrivata!</button>
       </div>
     </div>
 
     <!-- SCHERMATA FINALE -->
-    <div class="step-card" id="step-final">
+    <div class="step-card final-card" id="step-final">
       <div class="clue-title">Sei Arrivata! 🎉❤️</div>
       <p class="clue-text">
         Complimenti! Hai completato la caccia al tesoro. Vai al bar Vittoria Secret... sono qui ad aspettarti!
@@ -217,25 +277,33 @@
   </div>
 
   <script>
-    function checkAnswer(step, correctAnswer) {
-      const input = document.getElementById(`ans-${step}`).value.toLowerCase().trim();
-      const errorMsg = document.getElementById(`err-${step}`);
+    function checkAnswer(stepNumber, correctAnswers) {
+      const input = document.getElementById(`ans-${stepNumber}`).value.trim().toLowerCase();
+      const errorMsg = document.getElementById(`err-${stepNumber}`);
+      const successBox = document.getElementById(`success-${stepNumber}`);
+      const inputGroup = document.getElementById(`input-group-${stepNumber}`);
 
-      if (input.includes(correctAnswer)) {
+      const isCorrect = correctAnswers.some(ans => input.includes(ans));
+
+      if (isCorrect) {
         errorMsg.style.display = 'none';
-        document.getElementById(`step-${step}`).classList.remove('active');
-        
-        const nextStep = step + 1;
-        if (document.getElementById(`step-${nextStep}`)) {
-          document.getElementById(`step-${nextStep}`).classList.add('active');
-        } else {
-          document.getElementById('step-final').classList.add('active');
-        }
+        inputGroup.style.display = 'none'; // Nasconde l'input e il bottone di verifica
+        successBox.style.display = 'block'; // Mostra la musica e il pulsante di arrivo
       } else {
         errorMsg.style.display = 'block';
       }
     }
-  </script>
 
+    function revealNextStep(nextStepId) {
+      // Determina la scheda corrente (trova quella attiva)
+      const activeCard = document.querySelector('.step-card.active');
+      const nextCard = document.getElementById(`step-${nextStepId}`);
+
+      if (activeCard) activeCard.classList.remove('active');
+      if (nextCard) nextCard.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 </body>
 </html>
