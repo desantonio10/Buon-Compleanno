@@ -201,75 +201,102 @@
     <h1>Buon Compleanno Sara! 🎉</h1>
     <div class="subtitle">La tua caccia al tesoro per le vie di Udine</div>
 
-    <!-- TAPPA 1: Casa -> Piazza Primo Maggio -->
+    <!-- TAPPA 1: Uccellis -> Viale della Vittoria -->
     <div class="step-card active" id="step-1">
-      <div class="clue-title">Tappa 1: Verso la Grande Piazza</div>
+      <div class="clue-title">Tappa 1: Si parte!</div>
       <p class="clue-text">
-        Partiamo da casa! Il primo luogo da raggiungere è il grande spazio verde ai piedi del colle, una piazza storica dove ci si incontra prima di salire in alto. In quale piazza devi andare?
+        Lasciamo la zona di partenza e imbocchiamo il primo viale alberato che scende dritto verso il centro, costeggiando i parchi. Come si chiama questo viale?
       </p>
       
       <div class="input-group" id="input-group-1">
-        <label for="ans-1">(Nome della piazza)</label>
+        <label for="ans-1">(Nome del viale)</label>
         <input type="text" id="ans-1" placeholder="Scrivi la risposta...">
-        <button onclick="checkAnswer(1, ['primo maggio', '1 maggio', 'giardin grande', 'piazza primo maggio'])">Sblocca Tappa</button>
+        <button onclick="checkAnswer(1, ['viale della vittoria', 'vittoria'])">Sblocca Tappa</button>
         <div class="feedback-msg error-msg" id="err-1">Risposta non corretta, riprova!</div>
       </div>
 
       <div class="success-box" id="success-1">
         <h3>Esatto! 🎯</h3>
         <div class="mission-box">
-          📸 <strong>Mini-Missione:</strong> Mentre cammini verso la piazza, scattati un selfie con una posa divertente e mandamelo su WhatsApp!
+          📸 <strong>Mini-Missione:</strong> Fatti un selfie mentre percorri il viale e mandamelo su WhatsApp!
         </div>
         <div class="music-box">
-          🎵 <strong>Colonna Sonora:</strong> Premi play su <a href="https://open.spotify.com/search/Supermassive%20Black%20Hole" target="_blank">Supermassive Black Hole - Muse</a> o <a href="https://open.spotify.com/search/Why%27d%20You%20Only%20Call%20Me%20When%20You%27re%20High" target="_blank">Why'd You Only Call Me...</a> durante il cammino!
+          🎵 <strong>Colonna Sonora:</strong> Metti play su <a href="https://open.spotify.com/search/Supermassive%20Black%20Hole" target="_blank">Supermassive Black Hole - Muse</a> o <a href="https://open.spotify.com/search/Why%27d%20You%20Only%20Call%20Me%20When%20You%27re%20High" target="_blank">Why'd You Only Call Me...</a> durante il cammino!
         </div>
-        <p><em>Quando sei arrivata in Piazza Primo Maggio, premi il tasto sotto!</em></p>
-        <button class="btn-arrive" onclick="revealNextStep(2)">📍 Sono arrivata in Piazza Primo Maggio!</button>
+        <p><em>Quando arrivi alla fine del viale, premi il tasto sotto!</em></p>
+        <button class="btn-arrive" onclick="revealNextStep(2)">📍 Sono arrivata qui!</button>
       </div>
     </div>
 
-    <!-- TAPPA 2: Piazza Primo Maggio -> Castello di Udine -->
+    <!-- TAPPA 2: Viale della Vittoria -> Piazza Primo Maggio -->
     <div class="step-card" id="step-2">
-      <div class="clue-title">Tappa 2: Vista dall'Alto</div>
+      <div class="clue-title">Tappa 2: Il Giardin Grande</div>
       <p class="clue-text">
-        Ora si sale! Cerca la scalinata o il viale che porta al punto più panoramico e romantico di tutta Udine, che domina la città dall'alto. Dove devi salire?
+        Proseguiamo dritti fino a sbucare nel grande spazio verde ai piedi del colle, una piazza storica circondata da alberi e locali. In quale piazza ci troviamo?
       </p>
 
       <div class="input-group" id="input-group-2">
-        <label for="ans-2">Dove devi andare?</label>
+        <label for="ans-2">Nome della piazza:</label>
         <input type="text" id="ans-2" placeholder="Scrivi la risposta...">
-        <button onclick="checkAnswer(2, ['castello', 'castello di udine', 'colle'])">Sblocca Tappa</button>
+        <button onclick="checkAnswer(2, ['primo maggio', '1 maggio', 'giardin grande', 'piazza primo maggio'])">Sblocca Tappa</button>
         <div class="feedback-msg error-msg" id="err-2">Risposta non corretta, riprova!</div>
       </div>
 
       <div class="success-box" id="success-2">
         <h3>Esatto! 🎯</h3>
         <div class="mission-box">
-          🎙️ <strong>Mini-Missione:</strong> Quando sei in cima al colle, manda un breve vocale su WhatsApp dicendo qual è la prima cosa che vedi!
+          📸 <strong>Mini-Missione:</strong> Scatta un selfie in Piazza Primo Maggio e mandamelo!
         </div>
         <div class="music-box">
-          🎵 <strong>Colonna Sonora:</strong> Ascolta <a href="https://open.spotify.com/search/Sway%20Michael%20Buble" target="_blank">Sway - Michael Bublé</a> oppure <a href="https://open.spotify.com/search/Tainted%20Love%20Marilyn%20Manson" target="_blank">Tainted Love</a> mentre sali.
+          🎵 <strong>Colonna Sonora:</strong> Ascolta <a href="https://open.spotify.com/search/Sway%20Michael%20Buble" target="_blank">Sway - Michael Bublé</a> oppure <a href="https://open.spotify.com/search/Tainted%20Love%20Marilyn%20Manson" target="_blank">Tainted Love</a>.
         </div>
-        <p><em>Premi il pulsante quando ti trovi in cima al Castello!</em></p>
-        <button class="btn-arrive" onclick="revealNextStep(3)">📍 Sono arrivata al Castello!</button>
+        <p><em>Premi il pulsante quando sei pronta per la prossima tappa!</em></p>
+        <button class="btn-arrive" onclick="revealNextStep(3)">📍 Sono in Piazza Primo Maggio!</button>
       </div>
     </div>
 
-    <!-- TAPPA 3: Castello -> Piazza Matteotti (Finale) -->
+    <!-- TAPPA 3: Piazza Primo Maggio -> Castello di Udine -->
     <div class="step-card" id="step-3">
-      <div class="clue-title">Tappa Finale: L'Arrivo!</div>
+      <div class="clue-title">Tappa 3: Vista dall'Alto</div>
       <p class="clue-text">
-        Scendi dal Castello e raggiungi la piazza del centro dove la napoletanità di una pizza si intreccia con il tuo primissimo gesto di cavalleria al bancone. Dove ti sto aspettando?
+        Ora si sale! Cerca la salita che porta al punto più panoramico e romantico di tutta Udine, che domina la città dall'alto. Dove devi salire?
       </p>
 
       <div class="input-group" id="input-group-3">
-        <label for="ans-3">Dove devi arrivare?</label>
+        <label for="ans-3">Dove devi andare?</label>
         <input type="text" id="ans-3" placeholder="Scrivi la risposta...">
-        <button onclick="checkAnswer(3, ['matteotti', 'piazza matteotti', 'san giacomo', 'piazza san giacomo'])">Raggiungimi!</button>
+        <button onclick="checkAnswer(3, ['castello', 'castello di udine', 'colle'])">Sblocca Tappa</button>
         <div class="feedback-msg error-msg" id="err-3">Risposta non corretta, riprova!</div>
       </div>
 
       <div class="success-box" id="success-3">
+        <h3>Esatto! 🎯</h3>
+        <div class="mission-box">
+          📸 <strong>Mini-Missione:</strong> Mandami un selfie con il panorama del Castello sullo sfondo!
+        </div>
+        <div class="music-box">
+          🎵 <strong>Colonna Sonora:</strong> Vai con <a href="https://open.spotify.com/search/Southbound%20Artemas" target="_blank">Southbound - Artemas</a> o <a href="https://open.spotify.com/search/Mount%20Everest%20Labrinth" target="_blank">Mount Everest - Labrinth</a>!
+        </div>
+        <p><em>Premi il pulsante quando ti trovi in cima al Castello!</em></p>
+        <button class="btn-arrive" onclick="revealNextStep(4)">📍 Sono arrivata al Castello!</button>
+      </div>
+    </div>
+
+    <!-- TAPPA 4: Castello -> Piazza Matteotti (Finale) -->
+    <div class="step-card" id="step-4">
+      <div class="clue-title">Tappa Finale!</div>
+      <p class="clue-text">
+        Scendi dal Castello e raggiungi la piazza del centro dove la napoletanità di una pizza si intreccia con il tuo primissimo gesto di cavalleria al bancone. Dove ti sto aspettando?
+      </p>
+
+      <div class="input-group" id="input-group-4">
+        <label for="ans-4">Dove devi arrivare?</label>
+        <input type="text" id="ans-4" placeholder="Scrivi la risposta...">
+        <button onclick="checkAnswer(4, ['matteotti', 'piazza matteotti', 'san giacomo', 'piazza san giacomo'])">Raggiungimi!</button>
+        <div class="feedback-msg error-msg" id="err-4">Risposta non corretta, riprova!</div>
+      </div>
+
+      <div class="success-box" id="success-4">
         <h3>Esatto! 🎯</h3>
         <div class="music-box">
           🎵 <strong>Colonna Sonora Finale:</strong> Metti in riproduzione <a href="https://open.spotify.com/search/505%20Arctic%20Monkeys" target="_blank">505</a> e preparati a mettere <a href="https://open.spotify.com/search/Line%20Without%20a%20Hook" target="_blank">Line Without a Hook - Ricky Montgomery</a> per l'arrivo!
@@ -283,7 +310,7 @@
     <div class="step-card final-card" id="step-final">
       <div class="clue-title">Sei Arrivata! 🎉❤️</div>
       <p class="clue-text">
-        Complimenti! Hai completato la caccia al tesoro.<br><br>
+        Complimenti! Hai completato la caccia al tesoro[cite: 1].<br><br>
         Entra al bar <strong>Vittoria Secret</strong> o cercami qui attorno... sono pronto a festeggiare con te! 🥂✨
       </p>
     </div>
